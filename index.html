@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>English Chest</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family:
+        "Segoe UI",
+        "Noto Sans JP",
+        sans-serif;
+
+    color: #fff;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #29375f 0%,
+            #111522 48%,
+            #070910 100%
+        );
+}
+
+header {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 25px;
+
+    background: rgba(0,0,0,.35);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.1);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 20;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    border: none;
+
+    padding:
+        10px
+        15px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background:
+        rgba(255,255,255,.2);
+}
+
+.container {
+    width: min(950px,94%);
+
+    margin:
+        30px auto
+        70px;
+}
+
+.panel {
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.1);
+
+    border-radius: 25px;
+
+    padding: 28px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 20px
+        60px
+        rgba(0,0,0,.25);
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz {
+    text-align: center;
+}
+
+.quiz-label {
+    opacity: .7;
+}
+
+.word {
+    margin:
+        20px 0 10px;
+
+    font-size: 58px;
+    font-weight: 800;
+}
+
+.speak {
+    width: 58px;
+    height: 58px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #6366f1;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.speak:hover {
+    transform: scale(1.08);
+}
+
+.question {
+    margin:
+        25px 0 15px;
+
+    font-size: 18px;
+}
+
+.answers {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 14px;
+}
+
+.answer {
+    min-height: 65px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.answer:hover:not(:disabled) {
+    transform:
+        translateY(-3px);
+
+    background:
+        #eef2ff;
+}
+
+.answer.correct {
+    background: #22c55e;
+    color: white;
+}
+
+.answer.wrong {
+    background: #ef4444;
+    color: white;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.feedback {
+    min-height: 30px;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   CHEST
+========================= */
+
+.chest {
+    text-align: center;
+}
+
+.chest-icon {
+    font-size: 110px;
+
+    margin:
+        10px 0 0;
+
+    transition:
+        transform .3s;
+}
+
+.chest-icon.opening {
+    transform:
+        scale(1.15)
+        rotate(-3deg);
+}
+
+
+/* =========================
+   JOURNAL
+========================= */
+
+.journal {
+    background:
+        linear-gradient(
+            145deg,
+            #493720,
+            #241a0e
+        );
+
+    border:
+        2px solid
+        #80643c;
+}
+
+.journal-title {
+    text-align: center;
+
+    font-family: Georgia,serif;
+
+    font-size: 28px;
+
+    color:
+        #f5e6c8;
+}
+
+.paper {
+    margin-top: 20px;
+
+    padding: 25px;
+
+    min-height: 270px;
+
+    background:
+        #ead9b7;
+
+    color:
+        #3d2b1f;
+
+    border-radius: 8px;
+
+    box-shadow:
+        inset
+        0 0 35px
+        rgba(60,40,20,.2);
+}
+
+.date {
+    text-align: right;
+
+    opacity: .6;
+
+    font-size: 13px;
+}
+
+.journal-text {
+    white-space: pre-line;
+
+    font-family: Georgia,serif;
+
+    line-height: 2;
+
+    font-size: 18px;
+}
+
+.journal-password {
+    margin-top: 18px;
+
+    font-family: Georgia,serif;
+
+    font-size: 29px;
+
+    font-weight: bold;
+
+    letter-spacing: 8px;
+}
+
+
+/* =========================
+   KEYPAD
+========================= */
+
+.keypad-section {
+    text-align: center;
+}
+
+.input-display {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    margin:
+        20px 0;
+}
+
+.input-digit {
+    width: 55px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        rgba(0,0,0,.35);
+
+    border:
+        2px solid
+        rgba(255,255,255,.12);
+
+    font-size: 30px;
+}
+
+.keypad {
+    width: min(330px,100%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 10px;
+}
+
+.key {
+    height: 62px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background:
+        #252b42;
+
+    color: white;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0
+        #151927;
+}
+
+.key:hover {
+    background:
+        #353c5a;
+}
+
+.key:active {
+    transform:
+        translateY(4px);
+
+    box-shadow: none;
+}
+
+.key.delete {
+    background:
+        #7f1d1d;
+}
+
+.key.submit {
+    background:
+        #166534;
+}
+
+.password-message {
+    min-height: 30px;
+
+    margin-top: 18px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   SAVE
+========================= */
+
+.save-section {
+    text-align: center;
+}
+
+.save-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.save-btn {
+    border: none;
+
+    padding:
+        13px 20px;
+
+    border-radius: 13px;
+
+    background:
+        #334155;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background:
+        #475569;
+}
+
+.save-btn.danger {
+    background:
+        #7f1d1d;
+}
+
+.save-message {
+    min-height: 25px;
+
+    margin-top: 15px;
+
+    opacity: .85;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.collection-title {
+    font-size: 24px;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(170px,1fr)
+        );
+
+    gap: 15px;
+}
+
+.card {
+    padding: 20px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #312e81,
+            #581c87
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+}
+
+.card-emoji {
+    font-size: 60px;
+}
+
+.card-name {
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.card-jp {
+    margin-top: 5px;
+
+    opacity: .8;
+}
+
+.card-rarity {
+    margin-top: 8px;
+
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+
+    opacity: .5;
+
+    padding: 25px;
+}
+
+
+/* =========================
+   REWARD
+========================= */
+
+.overlay {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    background:
+        rgba(0,0,0,.88);
+
+    z-index: 100;
+}
+
+.overlay.show {
+    display: flex;
+}
+
+.reward {
+    width: min(440px,90%);
+
+    padding: 35px;
+
+    border-radius: 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #25134e,
+            #101522
+        );
+
+    border:
+        2px solid
+        #8b5cf6;
+
+    box-shadow:
+        0 0 80px
+        rgba(139,92,246,.35);
+
+    animation:
+        rewardIn .5s ease;
+}
+
+@keyframes rewardIn {
+
+    from {
+        transform:
+            scale(.5);
+
+        opacity: 0;
+    }
+
+    to {
+        transform:
+            scale(1);
+
+        opacity: 1;
+    }
+
+}
+
+.reward-title {
+    font-size: 30px;
+
+    font-weight: 900;
+}
+
+.reward-card {
+    width: 240px;
+
+    margin:
+        25px auto;
+
+    padding: 25px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #4338ca,
+            #7e22ce
+        );
+}
+
+.reward-emoji {
+    font-size: 90px;
+}
+
+.reward-name {
+    font-size: 26px;
+
+    font-weight: bold;
+}
+
+.reward-jp {
+    margin-top: 5px;
+}
+
+.reward-rarity {
+    margin-top: 10px;
+
+    font-weight: bold;
+}
+
+.reward-button {
+    border: none;
+
+    border-radius: 12px;
+
+    padding:
+        14px 30px;
+
+    background: white;
+
+    color:
+        #111827;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    header {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-btn {
+        padding:
+            8px 10px;
+
+        font-size: 12px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .word {
+        font-size: 43px;
+    }
+
+    .answers {
+        grid-template-columns:
+            1fr;
+    }
+
+    .journal-password {
+        letter-spacing: 4px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🔐 English Chest
+    </div>
+
+    <nav>
+
+        <button
+            class="nav-btn"
+            onclick="goJournal()">
+            📖 手記
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="goCards()">
+            🃏 カード
+        </button>
+
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     QUIZ
+====================================================== -->
+
+<section
+    class="panel quiz"
+    id="quizSection">
+
+    <div class="quiz-label">
+        英語を聞いて意味を選ぼう
+    </div>
+
+    <div
+        class="word"
+        id="word">
+        Loading...
+    </div>
+
+    <button
+        class="speak"
+        onclick="speakWord()">
+        🔊
+    </button>
+
+    <div class="question">
+        この英単語の意味は？
+    </div>
+
+    <div
+        class="answers"
+        id="answers">
+    </div>
+
+    <div
+        class="feedback"
+        id="feedback">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CHEST
+====================================================== -->
+
+<section class="panel chest">
+
+    <div
+        class="chest-icon"
+        id="chestIcon">
+        🔒
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     JOURNAL
+====================================================== -->
+
+<section
+    class="panel journal"
+    id="journal">
+
+    <div class="journal-title">
+        📖 冒険者の手記
+    </div>
+
+    <div class="paper">
+
+        <div
+            class="date"
+            id="journalDate">
+        </div>
+
+        <div
+            class="journal-text"
+            id="journalText">
+        </div>
+
+        <div
+            class="journal-password"
+            id="journalPassword">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KEYPAD
+====================================================== -->
+
+<section
+    class="panel keypad-section">
+
+    <h2>
+        🔐 暗証番号入力
+    </h2>
+
+    <p>
+        手記を確認して暗証番号を入力しよう。
+    </p>
+
+    <div
+        class="input-display"
+        id="inputDisplay">
+    </div>
+
+
+    <div class="keypad">
+
+        <button
+            class="key"
+            onclick="pressKey('1')">
+            1
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('2')">
+            2
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('3')">
+            3
+        </button>
+
+
+        <button
+            class="key"
+            onclick="pressKey('4')">
+            4
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('5')">
+            5
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('6')">
+            6
+        </button>
+
+
+        <button
+            class="key"
+            onclick="pressKey('7')">
+            7
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('8')">
+            8
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('9')">
+            9
+        </button>
+
+
+        <button
+            class="key delete"
+            onclick="deleteKey()">
+            ⌫
+        </button>
+
+        <button
+            class="key"
+            onclick="pressKey('0')">
+            0
+        </button>
+
+        <button
+            class="key submit"
+            onclick="submitPassword()">
+            ✓
+        </button>
+
+    </div>
+
+
+    <div
+        class="password-message"
+        id="passwordMessage">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SAVE
+====================================================== -->
+
+<section class="panel save-section">
+
+    <h2>
+        💾 セーブデータ
+    </h2>
+
+    <p>
+        セーブデータをJSONファイルとして保存・復元できます。
+    </p>
+
+    <div class="save-buttons">
+
+        <button
+            class="save-btn"
+            onclick="downloadSave()">
+            💾 JSONをダウンロード
+        </button>
+
+        <button
+            class="save-btn"
+            onclick="document.getElementById('saveFile').click()">
+            📂 JSONを読み込む
+        </button>
+
+        <button
+            class="save-btn danger"
+            onclick="resetGame()">
+            🗑️ セーブを削除
+        </button>
+
+    </div>
+
+    <input
+        type="file"
+        id="saveFile"
+        accept=".json"
+        style="display:none"
+        onchange="loadSaveFile(event)">
+
+    <div
+        class="save-message"
+        id="saveMessage">
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COLLECTION
+====================================================== -->
+
+<section
+    class="panel"
+    id="collection">
+
+    <div class="collection-title">
+        🃏 カードコレクション
+    </div>
+
+    <div
+        class="cards"
+        id="cards">
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- =====================================================
+     REWARD
+====================================================== -->
+
+<div
+    class="overlay"
+    id="rewardOverlay">
+
+    <div class="reward">
+
+        <div class="reward-title">
+            🎉 CHEST OPEN!
+        </div>
+
+        <div class="reward-card">
+
+            <div
+                class="reward-emoji"
+                id="rewardEmoji">
+            </div>
+
+            <div
+                class="reward-name"
+                id="rewardName">
+            </div>
+
+            <div
+                class="reward-jp"
+                id="rewardJP">
+            </div>
+
+            <div
+                class="reward-rarity"
+                id="rewardRarity">
+            </div>
+
+        </div>
+
+        <button
+            class="reward-button"
+            onclick="receiveReward()">
+            🃏 カードを受け取る
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   WORD DATA
+========================================================= */
+
+const wordLevels = [
+
+    /* LEVEL 1 */
+
+    [
+        ["apple","りんご"],
+        ["book","本"],
+        ["cat","猫"],
+        ["dog","犬"],
+        ["school","学校"],
+        ["water","水"],
+        ["house","家"],
+        ["sun","太陽"],
+        ["moon","月"],
+        ["bird","鳥"],
+        ["fish","魚"],
+        ["car","車"]
+    ],
+
+
+    /* LEVEL 2 */
+
+    [
+        ["friend","友達"],
+        ["family","家族"],
+        ["teacher","先生"],
+        ["flower","花"],
+        ["music","音楽"],
+        ["computer","コンピューター"],
+        ["beautiful","美しい"],
+        ["happy","幸せな"],
+        ["strong","強い"],
+        ["important","重要な"],
+        ["different","違う"],
+        ["favorite","お気に入りの"]
+    ],
+
+
+    /* LEVEL 3 */
+
+    [
+        ["dangerous","危険な"],
+        ["expensive","高価な"],
+        ["necessary","必要な"],
+        ["possible","可能な"],
+        ["interesting","興味深い"],
+        ["difficult","難しい"],
+        ["comfortable","快適な"],
+        ["popular","人気のある"],
+        ["careful","注意深い"],
+        ["successful","成功した"],
+        ["natural","自然な"],
+        ["special","特別な"]
+    ],
+
+
+    /* LEVEL 4 */
+
+    [
+        ["environment","環境"],
+        ["experience","経験"],
+        ["information","情報"],
+        ["opportunity","機会"],
+        ["relationship","関係"],
+        ["education","教育"],
+        ["knowledge","知識"],
+        ["decision","決定"],
+        ["development","発展"],
+        ["responsible","責任がある"],
+        ["communication","コミュニケーション"],
+        ["technology","技術"]
+    ],
+
+
+    /* LEVEL 5 */
+
+    [
+        ["achievement","達成"],
+        ["convenient","便利な"],
+        ["independent","独立した"],
+        ["traditional","伝統的な"],
+        ["international","国際的な"],
+        ["especially","特に"],
+        ["probably","おそらく"],
+        ["opinion","意見"],
+        ["opportunity","機会"],
+        ["government","政府"],
+        ["society","社会"],
+        ["environmental","環境の"]
+    ],
+
+
+    /* LEVEL 6 */
+
+    [
+        ["extraordinary","並外れた"],
+        ["responsibility","責任"],
+        ["determination","決意"],
+        ["consequence","結果"],
+        ["significant","重要な"],
+        ["approximately","およそ"],
+        ["complicated","複雑な"],
+        ["perspective","視点"],
+        ["investigation","調査"],
+        ["contribution","貢献"],
+        ["circumstance","状況"],
+        ["recommendation","推薦"]
+    ]
+
+];
+
+
+/* =========================================================
+   CARD DATA
+========================================================= */
+
+const cardPool = [
+
+    {
+        id:"apple",
+        name:"Apple",
+        jp:"りんご",
+        emoji:"🍎",
+        rarity:"COMMON"
+    },
+
+    {
+        id:"cat",
+        name:"Cat",
+        jp:"猫",
+        emoji:"🐱",
+        rarity:"COMMON"
+    },
+
+    {
+        id:"dog",
+        name:"Dog",
+        jp:"犬",
+        emoji:"🐶",
+        rarity:"COMMON"
+    },
+
+    {
+        id:"wolf",
+        name:"Wolf",
+        jp:"オオカミ",
+        emoji:"🐺",
+        rarity:"RARE"
+    },
+
+    {
+        id:"robot",
+        name:"Robot",
+        jp:"ロボット",
+        emoji:"🤖",
+        rarity:"RARE"
+    },
+
+    {
+        id:"rocket",
+        name:"Rocket",
+        jp:"ロケット",
+        emoji:"🚀",
+        rarity:"EPIC"
+    },
+
+    {
+        id:"galaxy",
+        name:"Galaxy",
+        jp:"銀河",
+        emoji:"🌌",
+        rarity:"EPIC"
+    },
+
+    {
+        id:"dragon",
+        name:"Dragon",
+        jp:"ドラゴン",
+        emoji:"🐉",
+        rarity:"LEGENDARY"
+    },
+
+    {
+        id:"phoenix",
+        name:"Phoenix",
+        jp:"フェニックス",
+        emoji:"🔥",
+        rarity:"LEGENDARY"
+    },
+
+    {
+        id:"crown",
+        name:"Crown",
+        jp:"王冠",
+        emoji:"👑",
+        rarity:"MYTHIC"
+    }
+
+];
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+const SAVE_KEY =
+    "english_chest_save_v3";
+
+const SECRET =
+    "EnglishChest_SimpleSecret_2026";
+
+
+/*
+ * 簡易XOR暗号
+ */
+
+function xorEncode(text) {
+
+    let result = "";
+
+    for(
+        let i = 0;
+        i < text.length;
+        i++
+    ) {
+
+        const code =
+            text.charCodeAt(i) ^
+            SECRET.charCodeAt(
+                i % SECRET.length
+            );
+
+        result +=
+            String.fromCharCode(code);
+
+    }
+
+    return btoa(
+        unescape(
+            encodeURIComponent(result)
+        )
+    );
+
+}
+
+
+function xorDecode(encoded) {
+
+    try {
+
+        const text =
+            decodeURIComponent(
+                escape(
+                    atob(encoded)
+                )
+            );
+
+        let result = "";
+
+        for(
+            let i = 0;
+            i < text.length;
+            i++
+        ) {
+
+            const code =
+                text.charCodeAt(i) ^
+                SECRET.charCodeAt(
+                    i % SECRET.length
+                );
+
+            result +=
+                String.fromCharCode(code);
+
+        }
+
+        return result;
+
+    } catch {
+
+        return null;
+
+    }
+
+}
+
+
+/*
+ * 改ざんチェック用
+ */
+
+function checksum(text) {
+
+    let hash =
+        2166136261;
+
+    for(
+        let i = 0;
+        i < text.length;
+        i++
+    ) {
+
+        hash ^=
+            text.charCodeAt(i);
+
+        hash +=
+            (hash << 1) +
+            (hash << 4) +
+            (hash << 7) +
+            (hash << 8) +
+            (hash << 24);
+
+        hash >>>= 0;
+
+    }
+
+    return hash.toString(16);
+
+}
+
+
+/* =========================================================
+   CHEST
+========================================================= */
+
+function createChest(level) {
+
+    /*
+     * Level 1 = 4桁
+     * Level 2 = 5桁
+     * Level 3 = 6桁
+     */
+
+    const digits =
+        level + 3;
+
+
+    let password = "";
+
+
+    for(
+        let i = 0;
+        i < digits;
+        i++
+    ) {
+
+        password +=
+            Math.floor(
+                Math.random() * 10
+            );
+
+    }
+
+
+    return {
+
+        level: level,
+
+        password: password,
+
+        revealed: 0,
+
+        solvedWords: [],
+
+        opened: false
+
+    };
+
+}
+
+
+/* =========================================================
+   LOAD
+========================================================= */
+
+function loadGame() {
+
+    try {
+
+        const raw =
+            localStorage.getItem(
+                SAVE_KEY
+            );
+
+        if(!raw) {
+
+            return {
+
+                version: 3,
+
+                chest:
+                    createChest(1),
+
+                cards: []
+
+            };
+
+        }
+
+
+        const packageData =
+            JSON.parse(raw);
+
+
+        const json =
+            xorDecode(
+                packageData.data
+            );
+
+
+        if(!json) {
+
+            throw new Error();
+
+        }
+
+
+        if(
+            checksum(json) !==
+            packageData.check
+        ) {
+
+            throw new Error();
+
+        }
+
+
+        const data =
+            JSON.parse(json);
+
+
+        if(
+            !data.chest ||
+            !data.chest.password
+        ) {
+
+            throw new Error();
+
+        }
+
+
+        return data;
+
+    } catch {
+
+        alert(
+            "セーブデータを読み込めませんでした。"
+        );
+
+
+        return {
+
+            version: 3,
+
+            chest:
+                createChest(1),
+
+            cards: []
+
+        };
+
+    }
+
+}
+
+
+let saveData =
+    loadGame();
+
+
+let chest =
+    saveData.chest;
+
+
+let cards =
+    saveData.cards || [];
+
+
+let currentQuestion =
+    null;
+
+
+let questionLocked =
+    false;
+
+
+let passwordInput =
+    "";
+
+
+let rewardCard =
+    null;
+
+
+/* =========================================================
+   SAVE INTERNAL
+========================================================= */
+
+function saveGame() {
+
+    saveData.chest =
+        chest;
+
+    saveData.cards =
+        cards;
+
+
+    const json =
+        JSON.stringify(
+            saveData
+        );
+
+
+    const encrypted =
+        xorEncode(json);
+
+
+    const packageData = {
+
+        data:
+            encrypted,
+
+        check:
+            checksum(json)
+
+    };
+
+
+    localStorage.setItem(
+        SAVE_KEY,
+        JSON.stringify(
+            packageData
+        )
+    );
+
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+function getWordPool() {
+
+    const index =
+        Math.min(
+            wordLevels.length - 1,
+            chest.level - 1
+        );
+
+    return wordLevels[index];
+
+}
+
+
+function newQuestion() {
+
+    /*
+     * 必要問題数終了
+     */
+
+    if(
+        chest.solvedWords.length >=
+        chest.password.length
+    ) {
+
+        showFinishedQuiz();
+
+        return;
+
+    }
+
+
+    questionLocked =
+        false;
+
+
+    const pool =
+        getWordPool();
+
+
+    /*
+     * 同じ宝箱で使用済みを除外
+     */
+
+    const available =
+        pool.filter(
+            item =>
+                !chest.solvedWords
+                    .includes(item[0])
+        );
+
+
+    const selectedPool =
+        available.length
+            ? available
+            : pool;
+
+
+    const selected =
+        selectedPool[
+            Math.floor(
+                Math.random() *
+                selectedPool.length
+            )
+        ];
+
+
+    currentQuestion = {
+
+        en:
+            selected[0],
+
+        jp:
+            selected[1]
+
+    };
+
+
+    document.getElementById(
+        "word"
+    ).textContent =
+        currentQuestion.en;
+
+
+    document.getElementById(
+        "feedback"
+    ).textContent =
+        "";
+
+
+    /*
+     * 4択
+     */
+
+    let choices = [
+
+        currentQuestion.jp
+
+    ];
+
+
+    while(
+        choices.length < 4
+    ) {
+
+        const random =
+            pool[
+                Math.floor(
+                    Math.random() *
+                    pool.length
+                )
+            ][1];
+
+
+        if(
+            !choices.includes(random)
+        ) {
+
+            choices.push(random);
+
+        }
+
+    }
+
+
+    choices.sort(
+        () =>
+            Math.random() - .5
+    );
+
+
+    const area =
+        document.getElementById(
+            "answers"
+        );
+
+
+    area.innerHTML = "";
+
+
+    choices.forEach(
+        choice => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "answer";
+
+
+            button.textContent =
+                choice;
+
+
+            button.onclick =
+                () =>
+                    answerQuestion(
+                        button,
+                        choice
+                    );
+
+
+            area.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    setTimeout(
+        speakWord,
+        250
+    );
+
+}
+
+
+function answerQuestion(
+    button,
+    choice
+) {
+
+    if(
+        questionLocked
+    ) {
+
+        return;
+
+    }
+
+
+    questionLocked =
+        true;
+
+
+    document
+        .querySelectorAll(".answer")
+        .forEach(
+            b =>
+                b.disabled = true
+        );
+
+
+    if(
+        choice ===
+        currentQuestion.jp
+    ) {
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        if(
+            !chest.solvedWords
+                .includes(
+                    currentQuestion.en
+                )
+        ) {
+
+            chest.solvedWords.push(
+                currentQuestion.en
+            );
+
+        }
+
+
+        chest.revealed =
+            Math.min(
+                chest.password.length,
+                chest.solvedWords.length
+            );
+
+
+        document.getElementById(
+            "feedback"
+        ).textContent =
+            "🎉 正解！手記に新しい数字が追加された！";
+
+
+        saveGame();
+
+        updateJournal();
+
+
+        if(
+            chest.solvedWords.length <
+            chest.password.length
+        ) {
+
+            setTimeout(
+                newQuestion,
+                1000
+            );
+
+        } else {
+
+            setTimeout(
+                showFinishedQuiz,
+                1000
+            );
+
+        }
+
+    } else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        document
+            .querySelectorAll(".answer")
+            .forEach(
+                b => {
+
+                    if(
+                        b.textContent ===
+                        currentQuestion.jp
+                    ) {
+
+                        b.classList.add(
+                            "correct"
+                        );
+
+                    }
+
+                }
+            );
+
+
+        document.getElementById(
+            "feedback"
+        ).textContent =
+            "💥 もう一度挑戦！";
+
+
+        setTimeout(
+            newQuestion,
+            1000
+        );
+
+    }
+
+}
+
+
+function showFinishedQuiz() {
+
+    document.getElementById(
+        "word"
+    ).textContent =
+        "🔓 READY";
+
+
+    document.getElementById(
+        "answers"
+    ).innerHTML =
+        "";
+
+
+    document.getElementById(
+        "feedback"
+    ).textContent =
+        "必要な問題をすべて正解した！テンキーで解除しよう。";
+
+
+    document.getElementById(
+        "chestIcon"
+    ).textContent =
+        "🔐";
+
+}
+
+
+/* =========================================================
+   SPEECH
+========================================================= */
+
+function speakWord() {
+
+    if(
+        !currentQuestion
+    ) {
+
+        return;
+
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            currentQuestion.en
+        );
+
+
+    speech.lang =
+        "en-US";
+
+
+    speech.rate =
+        0.85;
+
+
+    speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+/* =========================================================
+   JOURNAL
+========================================================= */
+
+function updateJournal() {
+
+    document.getElementById(
+        "journalDate"
+    ).textContent =
+        new Date()
+            .toLocaleDateString(
+                "ja-JP"
+            );
+
+
+    let text =
+`今日は不思議な宝箱を見つけた。
+
+どうやら、この宝箱を開けるには
+暗証番号が必要らしい。
+
+英語の問題を解くたびに、
+暗証番号の手がかりが
+一つずつ分かってくるようだ。`;
+
+
+    if(
+        chest.revealed === 0
+    ) {
+
+        text +=
+`\n\nまだ何も分からない……。`;
+
+    } else {
+
+        text +=
+`\n\n分かった数字を忘れないように
+ここへ書いておこう。`;
+
+    }
+
+
+    if(
+        chest.revealed >=
+        chest.password.length
+    ) {
+
+        text +=
+`\n\nすべての数字が分かった！
+
+あとは暗証番号を入力して
+宝箱を開けるだけだ。`;
+
+    }
+
+
+    document.getElementById(
+        "journalText"
+    ).textContent =
+        text;
+
+
+    /*
+     * 手記にだけPWを表示
+     */
+
+    let visible = "";
+
+
+    for(
+        let i = 0;
+        i < chest.password.length;
+        i++
+    ) {
+
+        if(
+            i < chest.revealed
+        ) {
+
+            visible +=
+                chest.password[i];
+
+        } else {
+
+            visible += "?";
+
+        }
+
+
+        if(
+            i <
+            chest.password.length - 1
+        ) {
+
+            visible += " ";
+
+        }
+
+    }
+
+
+    document.getElementById(
+        "journalPassword"
+    ).textContent =
+        visible;
+
+}
+
+
+/* =========================================================
+   KEYPAD
+========================================================= */
+
+function pressKey(number) {
+
+    if(
+        chest.solvedWords.length <
+        chest.password.length
+    ) {
+
+        return;
+
+    }
+
+
+    if(
+        passwordInput.length >=
+        chest.password.length
+    ) {
+
+        return;
+
+    }
+
+
+    passwordInput +=
+        number;
+
+
+    updateInputDisplay();
+
+}
+
+
+function deleteKey() {
+
+    passwordInput =
+        passwordInput.slice(
+            0,
+            -1
+        );
+
+
+    updateInputDisplay();
+
+}
+
+
+function updateInputDisplay() {
+
+    const area =
+        document.getElementById(
+            "inputDisplay"
+        );
+
+
+    area.innerHTML =
+        "";
+
+
+    for(
+        let i = 0;
+        i < chest.password.length;
+        i++
+    ) {
+
+        const digit =
+            document.createElement(
+                "div"
+            );
+
+
+        digit.className =
+            "input-digit";
+
+
+        if(
+            passwordInput[i]
+        ) {
+
+            digit.textContent =
+                "●";
+
+        }
+
+
+        area.appendChild(
+            digit
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+function submitPassword() {
+
+    const message =
+        document.getElementById(
+            "passwordMessage"
+        );
+
+
+    /*
+     * 全問題クリア確認
+     */
+
+    if(
+        chest.solvedWords.length <
+        chest.password.length
+    ) {
+
+        message.textContent =
+            "🔒 先に必要な英語問題を全部解こう。";
+
+        return;
+
+    }
+
+
+    /*
+     * 桁数確認
+     */
+
+    if(
+        passwordInput.length !==
+        chest.password.length
+    ) {
+
+        message.textContent =
+            `🔢 ${chest.password.length}桁で入力してください。`;
+
+        return;
+
+    }
+
+
+    /*
+     * PW確認
+     */
+
+    if(
+        passwordInput !==
+        chest.password
+    ) {
+
+        message.textContent =
+            "❌ 暗証番号が違う！";
+
+        passwordInput =
+            "";
+
+        updateInputDisplay();
+
+        return;
+
+    }
+
+
+    message.textContent =
+        "🔓 ACCESS GRANTED!";
+
+
+    openChest();
+
+}
+
+
+/* =========================================================
+   OPEN CHEST
+========================================================= */
+
+function openChest() {
+
+    const icon =
+        document.getElementById(
+            "chestIcon"
+        );
+
+
+    icon.classList.add(
+        "opening"
+    );
+
+
+    icon.textContent =
+        "🎁";
+
+
+    setTimeout(
+        showReward,
+        700
+    );
+
+}
+
+
+/* =========================================================
+   REWARD
+========================================================= */
+
+function showReward() {
+
+    const level =
+        chest.level;
+
+
+    let pool;
+
+
+    /*
+     * 高レベルほど
+     * レア度アップ
+     */
+
+    if(
+        level <= 2
+    ) {
+
+        pool =
+            cardPool.filter(
+                card =>
+                    card.rarity ===
+                    "COMMON"
+                    ||
+                    card.rarity ===
+                    "RARE"
+            );
+
+    } else if(
+        level <= 4
+    ) {
+
+        pool =
+            cardPool.filter(
+                card =>
+                    card.rarity !==
+                    "MYTHIC"
+            );
+
+    } else {
+
+        pool =
+            cardPool;
+
+    }
+
+
+    rewardCard =
+        pool[
+            Math.floor(
+                Math.random() *
+                pool.length
+            )
+        ];
+
+
+    document.getElementById(
+        "rewardEmoji"
+    ).textContent =
+        rewardCard.emoji;
+
+
+    document.getElementById(
+        "rewardName"
+    ).textContent =
+        rewardCard.name;
+
+
+    document.getElementById(
+        "rewardJP"
+    ).textContent =
+        rewardCard.jp;
+
+
+    document.getElementById(
+        "rewardRarity"
+    ).textContent =
+        "⭐ " +
+        rewardCard.rarity +
+        " ⭐";
+
+
+    document.getElementById(
+        "rewardOverlay"
+    ).classList.add(
+        "show"
+    );
+
+}
+
+
+/* =========================================================
+   RECEIVE CARD
+========================================================= */
+
+function receiveReward() {
+
+    if(
+        !rewardCard
+    ) {
+
+        return;
+
+    }
+
+
+    /*
+     * カード追加
+     */
+
+    cards.push({
+        ...rewardCard
+    });
+
+
+    /*
+     * 次の宝箱
+     */
+
+    chest =
+        createChest(
+            chest.level + 1
+        );
+
+
+    passwordInput =
+        "";
+
+
+    rewardCard =
+        null;
+
+
+    saveGame();
+
+
+    document.getElementById(
+        "rewardOverlay"
+    ).classList.remove(
+        "show"
+    );
+
+
+    document.getElementById(
+        "passwordMessage"
+    ).textContent =
+        "";
+
+
+    updateInputDisplay();
+
+    updateJournal();
+
+    renderCards();
+
+
+    document.getElementById(
+        "chestIcon"
+    ).classList.remove(
+        "opening"
+    );
+
+
+    document.getElementById(
+        "chestIcon"
+    ).textContent =
+        "🔒";
+
+
+    newQuestion();
+
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+function renderCards() {
+
+    const area =
+        document.getElementById(
+            "cards"
+        );
+
+
+    area.innerHTML =
+        "";
+
+
+    if(
+        cards.length === 0
+    ) {
+
+        area.innerHTML =
+        `<div class="empty">
+            まだカードがない。<br>
+            宝箱を開けてGETしよう！
+        </div>`;
+
+        return;
+
+    }
+
+
+    cards.forEach(
+        card => {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "card";
+
+
+            div.innerHTML = `
+
+                <div class="card-emoji">
+                    ${card.emoji}
+                </div>
+
+                <div class="card-name">
+                    ${card.name}
+                </div>
+
+                <div class="card-jp">
+                    ${card.jp}
+                </div>
+
+                <div class="card-rarity">
+                    ⭐ ${card.rarity}
+                </div>
+
+            `;
+
+
+            area.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   JSON DOWNLOAD
+========================================================= */
+
+function downloadSave() {
+
+    saveGame();
+
+
+    const json =
+        localStorage.getItem(
+            SAVE_KEY
+        );
+
+
+    /*
+     * JSONそのものは
+     * 暗号化済みデータ
+     */
+
+    const blob =
+        new Blob(
+            [json],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const a =
+        document.createElement(
+            "a"
+        );
+
+
+    const now =
+        new Date();
+
+
+    const date =
+        now.toISOString()
+            .slice(
+                0,
+                10
+            );
+
+
+    a.href =
+        url;
+
+
+    a.download =
+        `english-chest-save-${date}.json`;
+
+
+    document.body.appendChild(
+        a
+    );
+
+
+    a.click();
+
+
+    a.remove();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    document.getElementById(
+        "saveMessage"
+    ).textContent =
+        "💾 JSONセーブデータを書き出しました！";
+
+}
+
+
+/* =========================================================
+   JSON LOAD
+========================================================= */
+
+function loadSaveFile(event) {
+
+    const file =
+        event.target.files[0];
+
+
+    if(!file) {
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function() {
+
+            try {
+
+                const packageData =
+                    JSON.parse(
+                        reader.result
+                    );
+
+
+                if(
+                    !packageData.data ||
+                    !packageData.check
+                ) {
+
+                    throw new Error();
+
+                }
+
+
+                const json =
+                    xorDecode(
+                        packageData.data
+                    );
+
+
+                if(!json) {
+
+                    throw new Error();
+
+                }
+
+
+                /*
+                 * 改ざん確認
+                 */
+
+                if(
+                    checksum(json) !==
+                    packageData.check
+                ) {
+
+                    throw new Error();
+
+                }
+
+
+                const data =
+                    JSON.parse(json);
+
+
+                if(
+                    !data.chest ||
+                    !data.chest.password ||
+                    !Array.isArray(
+                        data.chest.solvedWords
+                    ) ||
+                    !Array.isArray(
+                        data.cards
+                    )
+                ) {
+
+                    throw new Error();
+
+                }
+
+
+                /*
+                 * 復元
+                 */
+
+                saveData =
+                    data;
+
+
+                chest =
+                    saveData.chest;
+
+
+                cards =
+                    saveData.cards;
+
+
+                passwordInput =
+                    "";
+
+
+                rewardCard =
+                    null;
+
+
+                saveGame();
+
+
+                updateJournal();
+
+                updateInputDisplay();
+
+                renderCards();
+
+                updateAfterLoad();
+
+
+                document.getElementById(
+                    "saveMessage"
+                ).textContent =
+                    "📂 セーブデータを読み込みました！";
+
+
+            } catch {
+
+                document.getElementById(
+                    "saveMessage"
+                ).textContent =
+                    "❌ 読み込みに失敗しました。";
+
+            }
+
+
+            /*
+             * 同じファイルを
+             * もう一度選べるようにする
+             */
+
+            event.target.value =
+                "";
+
+        };
+
+
+    reader.readAsText(
+        file
+    );
+
+}
+
+
+function updateAfterLoad() {
+
+    document.getElementById(
+        "chestIcon"
+    ).classList.remove(
+        "opening"
+    );
+
+
+    document.getElementById(
+        "chestIcon"
+    ).textContent =
+        "🔒";
+
+
+    if(
+        chest.solvedWords.length >=
+        chest.password.length
+    ) {
+
+        showFinishedQuiz();
+
+    } else {
+
+        newQuestion();
+
+    }
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetGame() {
+
+    const ok =
+        confirm(
+            "本当にセーブデータを削除しますか？\nカードや進行状況もすべて消えます。"
+        );
+
+
+    if(!ok) {
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        SAVE_KEY
+    );
+
+
+    saveData = {
+
+        version: 3,
+
+        chest:
+            createChest(1),
+
+        cards: []
+
+    };
+
+
+    chest =
+        saveData.chest;
+
+
+    cards =
+        [];
+
+
+    passwordInput =
+        "";
+
+
+    rewardCard =
+        null;
+
+
+    saveGame();
+
+
+    updateJournal();
+
+    updateInputDisplay();
+
+    renderCards();
+
+
+    document.getElementById(
+        "passwordMessage"
+    ).textContent =
+        "";
+
+
+    document.getElementById(
+        "saveMessage"
+    ).textContent =
+        "🗑️ セーブデータを削除しました。";
+
+
+    document.getElementById(
+        "chestIcon"
+    ).textContent =
+        "🔒";
+
+
+    newQuestion();
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function goJournal() {
+
+    document.getElementById(
+        "journal"
+    ).scrollIntoView({
+        behavior:
+            "smooth"
+    });
+
+}
+
+
+function goCards() {
+
+    document.getElementById(
+        "collection"
+    ).scrollIntoView({
+        behavior:
+            "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+function init() {
+
+    updateJournal();
+
+    updateInputDisplay();
+
+    renderCards();
+
+
+    if(
+        chest.solvedWords.length >=
+        chest.password.length
+    ) {
+
+        showFinishedQuiz();
+
+    } else {
+
+        newQuestion();
+
+    }
+
+}
+
+
+init();
+
+</script>
+
+</body>
+</html>
